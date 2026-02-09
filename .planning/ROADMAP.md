@@ -30,10 +30,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Application detects Windows Firewall ICMP blocking and warns user
   4. Application requests admin privileges for ICMP operations when needed
   5. Application auto-detects local subnet and pre-fills IP range field
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 01-01: [To be planned]
+- [ ] 01-01-PLAN.md — Scaffold Tauri project, implement platform detection commands, create status UI with user guidance
 
 ### Phase 2: Core Scanning Engine
 **Goal**: Fast, concurrent network scanning with ping sweep and port detection
@@ -106,7 +106,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Windows Integration | 0/TBD | Not started | - |
+| 1. Foundation & Windows Integration | 0/1 | Ready to execute | - |
 | 2. Core Scanning Engine | 0/TBD | Not started | - |
 | 3. Shadow AI Detection | 0/TBD | Not started | - |
 | 4. UI & Real-Time Updates | 0/TBD | Not started | - |
