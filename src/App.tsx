@@ -1,3 +1,5 @@
+import PlatformStatus from "./components/PlatformStatus";
+
 function App() {
   return (
     <div
@@ -19,9 +21,7 @@ function App() {
       >
         Agrus Scanner
       </h1>
-      <p style={{ color: "#666", fontSize: "0.85rem" }}>
-        Platform checks loading...
-      </p>
+      <PlatformStatus />
     </div>
   );
 }
