@@ -12,7 +12,7 @@ Agrus Scanner delivers fast, multithreaded network reconnaissance with shadow AI
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation & Windows Integration** - Tauri project, Windows raw socket handling, firewall detection
+- [x] **Phase 1: Foundation & Windows Integration** - Tauri project, Windows raw socket handling, firewall detection
 - [ ] **Phase 2: Core Scanning Engine** - Ping sweep, port scanning, bounded concurrency, real-time streaming
 - [ ] **Phase 3: Shadow AI Detection** - Local LLM detection, AI dev tool identification, service labeling
 - [ ] **Phase 4: UI & Real-Time Updates** - Results table, filters, dark theme, progress indicators
@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 1 plan
 
 Plans:
-- [ ] 01-01-PLAN.md — Scaffold Tauri project, implement platform detection commands, create status UI with user guidance
+- [x] 01-01-PLAN.md -- Scaffold Tauri project, implement platform detection commands, create status UI with user guidance
 
 ### Phase 2: Core Scanning Engine
 **Goal**: Fast, concurrent network scanning with ping sweep and port detection
@@ -106,12 +106,12 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Windows Integration | 0/1 | Ready to execute | - |
+| 1. Foundation & Windows Integration | 1/1 | Complete | 2026-02-09 |
 | 2. Core Scanning Engine | 0/TBD | Not started | - |
 | 3. Shadow AI Detection | 0/TBD | Not started | - |
 | 4. UI & Real-Time Updates | 0/TBD | Not started | - |
 | 5. Polish & Configuration | 0/TBD | Not started | - |
 
 ---
-*Last updated: 2026-02-09*
+*Last updated: 2026-02-09 (Phase 1 complete)*
 *Roadmap created with quick depth (3-5 phases, aggressive grouping)*
