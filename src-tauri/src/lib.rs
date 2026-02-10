@@ -1,4 +1,5 @@
 mod commands;
+mod scanner;
 
 use commands::{
     check_admin_privileges, check_firewall_blocks_icmp, check_npcap_installed, get_local_subnet,
