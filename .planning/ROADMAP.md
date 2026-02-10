@@ -48,10 +48,14 @@ Plans:
   6. User can configure timeout and concurrency settings
   7. User can cancel running scans without crashes
   8. Scans complete /24 subnet in seconds using multithreaded execution
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 02-01: [To be planned]
+- [ ] 02-01-PLAN.md -- Scanner types, IP range parsing, port presets, service name mapping
+- [ ] 02-02-PLAN.md -- Ping sweep engine with bounded concurrency and async reverse DNS
+- [ ] 02-03-PLAN.md -- TCP port scanning engine with bounded concurrency and cancellation
+- [ ] 02-04-PLAN.md -- Tauri command layer with Channel streaming, cancellation state, progress batching
+- [ ] 02-05-PLAN.md -- React scan UI (controls, progress bar, results table)
 
 ### Phase 3: Shadow AI Detection
 **Goal**: Identify unauthorized AI services running on network
@@ -102,16 +106,16 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Windows Integration | 1/1 | Complete | 2026-02-09 |
-| 2. Core Scanning Engine | 0/TBD | Not started | - |
+| 2. Core Scanning Engine | 0/5 | Planned | - |
 | 3. Shadow AI Detection | 0/TBD | Not started | - |
 | 4. UI & Real-Time Updates | 0/TBD | Not started | - |
 | 5. Polish & Configuration | 0/TBD | Not started | - |
 
 ---
-*Last updated: 2026-02-09 (Phase 1 complete)*
+*Last updated: 2026-02-10 (Phase 2 planned)*
 *Roadmap created with quick depth (3-5 phases, aggressive grouping)*
