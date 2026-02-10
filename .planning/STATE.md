@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-08)
 ## Current Position
 
 Phase: 2 of 5 (Core Scanning Engine)
-Plan: 1 of 4 (complete)
+Plan: 4 of 4 (complete - awaiting 02-02, 02-03)
 Status: In progress
-Last activity: 2026-02-10 -- Completed 02-01-PLAN.md (Scanner Foundation)
+Last activity: 2026-02-10 -- Completed 02-04-PLAN.md (Tauri Command Integration)
 
-Progress: [██████████░░░░░░░░░░░░░░░░] 25% (Phase 2: 1/4 plans)
+Progress: [████████████████████░░░░░░░░] 50% (Phase 2: 2/4 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 13.5 min
-- Total execution time: 0.45 hours
+- Total plans completed: 3
+- Average duration: 11 min
+- Total execution time: 0.55 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation | 1/1 | 15 min | 15 min |
-| 2. Core Scanning | 1/4 | 12 min | 12 min |
+| 2. Core Scanning | 2/4 | 18 min | 9 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (15 min), 02-01 (12 min)
-- Trend: Improving (3 min faster)
+- Last 5 plans: 01-01 (15 min), 02-01 (12 min), 02-04 (6 min)
+- Trend: Improving (9 min average improvement)
 
 *Updated after each plan completion*
 
@@ -52,6 +52,9 @@ Recent decisions affecting current work:
 - Pre-declared all scanner submodules to prevent parallel file conflicts (02-01)
 - CIDR /24+ skips network/broadcast; /31, /32 keeps all IPs (02-01)
 - Ambiguous ports prioritize most common service (3000=Grafana, 8000=vLLM) (02-01)
+- Channel<ScanProgress> over Tauri Events for memory-safe progress streaming (02-04)
+- Progress batched at 100ms intervals to prevent WRY/Tauri memory leaks (02-04)
+- Defer pattern for guaranteed state cleanup on error/panic (02-04)
 
 ### Pending Todos
 
@@ -65,13 +68,15 @@ None.
 - Windows Firewall blocks ICMP by default -- detection + guidance implemented
 - Antivirus false positives likely with network scanning behavior (deferred to Phase 5)
 
-**Performance Correctness (Phase 2):**
-- Socket exhaustion above ~93 concurrent threads at 200ms response time
-- Blocking operations in async Rust will kill throughput
-- Event emission memory leaks if not batched (Tauri/WRY issue)
+**Performance Correctness (Phase 2 -- ADDRESSED):**
+- Socket exhaustion above ~93 concurrent threads at 200ms response time (handled in 02-02, 02-03)
+- Blocking operations in async Rust will kill throughput (handled in 02-02, 02-03)
+- Event emission memory leaks if not batched (Tauri/WRY issue) -- ADDRESSED in 02-04 with 100ms batching
 
 ## Session Continuity
 
-Last session: 2026-02-10 (plan 02-01 execution)
-Stopped at: Phase 2 Plan 1 complete, ready for Plan 02-02 (Ping and DNS)
-Resume file: .planning/phases/02-core-scanning-engine/02-01-SUMMARY.md
+Last session: 2026-02-10 (plan 02-04 execution)
+Stopped at: Phase 2 Plan 4 complete, ready for Plans 02-02 (Ping and DNS) and 02-03 (Port Scanning)
+Resume file: .planning/phases/02-core-scanning-engine/02-04-SUMMARY.md
+
+**Note:** Plan 02-04 executed ahead of 02-02 and 02-03 (which are independent). Backend integration layer is complete. Plans 02-02 and 02-03 should be executed next to implement the actual ping and port scan engines.

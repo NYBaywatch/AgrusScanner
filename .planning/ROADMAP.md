@@ -54,7 +54,7 @@ Plans:
 - [x] 02-01-PLAN.md -- Scanner types, IP range parsing, port presets, service name mapping
 - [ ] 02-02-PLAN.md -- Ping sweep engine with bounded concurrency and async reverse DNS
 - [ ] 02-03-PLAN.md -- TCP port scanning engine with bounded concurrency and cancellation
-- [ ] 02-04-PLAN.md -- Tauri command layer with Channel streaming, cancellation state, progress batching
+- [x] 02-04-PLAN.md -- Tauri command layer with Channel streaming, cancellation state, progress batching
 - [ ] 02-05-PLAN.md -- React scan UI (controls, progress bar, results table)
 
 ### Phase 3: Shadow AI Detection
