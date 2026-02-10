@@ -8,8 +8,8 @@ use crate::scanner::{
     ip_range::parse_ip_range,
     ping::ping_sweep,
     ports::{get_port_list, parse_custom_ports},
-    portscan::{scan_host_ports, scan_multiple_hosts},
-    types::{PortPreset, PortResult, ScanProgress},
+    portscan::scan_multiple_hosts,
+    types::{PortPreset, ScanProgress},
 };
 
 /// Managed state for scan operations
