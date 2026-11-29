@@ -1267,6 +1267,16 @@
       "note": "Agenta — self-hosted open-source LLMOps platform for prompt management, evaluation and observability; root page title, served behind Traefik on a user-configured port (80 by default) so no portHint is set"
     },
     {
+      "path": "/api/public/health",
+      "serviceName": "Langfuse",
+      "category": "LLM",
+      "confidence": "medium",
+      "specificity": 70,
+      "bodyContains": "\"status\":\"OK\"",
+      "portHint": 3000,
+      "note": "Langfuse — self-hosted open-source LLM observability/tracing platform; its documented health check (GET /api/public/health) is public by default and returns {\"status\":\"OK\",...} on the standard docker-compose web port 3000; lower specificity since the body match is a generic health-check shape rather than a branded string"
+    },
+    {
       "path": "/",
       "serviceName": "Attu",
       "category": "Vector DB",
