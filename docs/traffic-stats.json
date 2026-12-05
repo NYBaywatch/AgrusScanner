@@ -1059,6 +1059,11 @@
       "timestamp": "2026-12-03T00:00:00Z",
       "count": 17,
       "uniques": 15
+    },
+    {
+      "timestamp": "2026-12-04T00:00:00Z",
+      "count": 31,
+      "uniques": 21
     }
   ],
   "views": [
@@ -2120,6 +2125,11 @@
     {
       "timestamp": "2026-12-03T00:00:00Z",
       "count": 4,
+      "uniques": 2
+    },
+    {
+      "timestamp": "2026-12-04T00:00:00Z",
+      "count": 2,
       "uniques": 2
     }
   ],
@@ -7292,6 +7302,31 @@
           "referrer": "github.com",
           "count": 3,
           "uniques": 2
+        },
+        {
+          "referrer": "reddit.com",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "referrer": "Google",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "referrer": "search.brave.com",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "sources": [
+        {
+          "referrer": "github.com",
+          "count": 5,
+          "uniques": 3
         },
         {
           "referrer": "reddit.com",
@@ -14648,6 +14683,41 @@
           "path": "/NYBaywatch/AgrusScanner",
           "title": "Overview",
           "count": 35,
+          "uniques": 21
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/docs/USER_GUIDE.md",
+          "title": "/blob/master/docs/USER_GUIDE.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/pulls",
+          "title": "/pulls",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/releases",
+          "title": "/releases",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/tree/master/docs",
+          "title": "/tree/master/docs",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "pages": [
+        {
+          "path": "/NYBaywatch/AgrusScanner",
+          "title": "Overview",
+          "count": 36,
           "uniques": 21
         },
         {
