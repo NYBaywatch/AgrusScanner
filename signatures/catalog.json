@@ -1322,6 +1322,97 @@
       "bodyContains": "FastGPT",
       "portHint": 3000,
       "note": "FastGPT — self-hosted open-source LLM knowledge-base/RAG platform; root page carries the FastGPT brand name on its docker-compose default port 3000 (medium confidence: the word alone is less distinctive than a title tag)"
+    },
+    {
+      "path": "/openapi.json",
+      "serviceName": "Baseten Truss",
+      "category": "ML Platform",
+      "confidence": "high",
+      "specificity": 85,
+      "bodyContains": "Baseten Inference Server",
+      "note": "Baseten Truss — self-hosted ML inference server; GET /openapi.json schema title is \"Baseten Inference Server\" on the stock template (docs_url/redoc_url are disabled but the schema route itself is not), no auth, default port 8080"
+    },
+    {
+      "path": "/metrics",
+      "serviceName": "TensorZero",
+      "category": "LLM",
+      "confidence": "high",
+      "specificity": 85,
+      "bodyContains": "tensorzero_inferences_total",
+      "note": "TensorZero — self-hosted LLM gateway; GET /metrics (Prometheus) contains the tensorzero_inferences_total counter once a request has been served; see the /status fallback below for a freshly started/idle gateway, auth is opt-in and off by default, default port 3000"
+    },
+    {
+      "path": "/status",
+      "serviceName": "TensorZero",
+      "category": "LLM",
+      "confidence": "high",
+      "specificity": 84,
+      "bodyContains": "config_hash",
+      "note": "TensorZero — GET /status is on the gateway's unauthenticated-routes allowlist and always returns {status,version,config_hash} from startup, catching an idle/freshly restarted gateway that hasn't served an inference yet (unlike the /metrics counter above)"
+    },
+    {
+      "path": "/api/v2/public-config",
+      "serviceName": "HuggingFace Chat UI",
+      "category": "AI Platform",
+      "confidence": "high",
+      "specificity": 82,
+      "bodyContains": "PUBLIC_APP_ASSETS",
+      "note": "HuggingFace Chat UI (huggingface/chat-ui) — self-hosted LLM chat UI; GET /api/v2/public-config has no auth check and returns every PUBLIC_-prefixed env var including PUBLIC_APP_ASSETS by default, default port 3000"
+    },
+    {
+      "path": "/health",
+      "serviceName": "Bifrost",
+      "category": "LLM",
+      "confidence": "high",
+      "specificity": 85,
+      "bodyContains": "db_pings",
+      "note": "Bifrost (Maxim AI) — self-hosted LLM gateway; GET /health is on the server's explicit no-auth-required route allowlist and returns db_pings, default port 8080 on the stock Docker image"
+    },
+    {
+      "path": "/get_server_info",
+      "serviceName": "LightLLM",
+      "category": "LLM",
+      "confidence": "high",
+      "specificity": 85,
+      "bodyContains": "max_total_token_num",
+      "note": "LightLLM — self-hosted high-throughput LLM inference server; GET /get_server_info is unauthenticated and returns startup args including max_total_token_num (its plain /health just says \"Ok\", too generic to use), default port 8000"
+    },
+    {
+      "path": "/",
+      "serviceName": "MaxKB",
+      "category": "RAG Platform",
+      "confidence": "high",
+      "specificity": 83,
+      "bodyContains": "window.MaxKB",
+      "note": "MaxKB (1Panel-dev) — self-hosted RAG/knowledge-base platform; root page embeds a window.MaxKB config object that survives title customization, default port 8080"
+    },
+    {
+      "path": "/api/status",
+      "serviceName": "new-api",
+      "category": "LLM",
+      "confidence": "high",
+      "specificity": 82,
+      "bodyContains": "mj_notify_enabled",
+      "note": "new-api (QuantumNous, formerly Calcium-Ion) — self-hosted OpenAI-compatible API gateway; GET /api/status is unauthenticated (unlike the adjacent /api/models) and returns distinctive fields like mj_notify_enabled, default port 3000"
+    },
+    {
+      "path": "/",
+      "serviceName": "Arize Phoenix",
+      "category": "LLM",
+      "confidence": "high",
+      "specificity": 80,
+      "bodyContains": "Arize Phoenix",
+      "portHint": 6006,
+      "note": "Arize Phoenix — self-hosted LLM/agent observability & evals platform; root page's meta/og title is \"Arize Phoenix\", no auth, default port 6006"
+    },
+    {
+      "path": "/",
+      "serviceName": "BetterChatGPT",
+      "category": "AI Platform",
+      "confidence": "medium",
+      "specificity": 70,
+      "bodyContains": "bettergpt.chat",
+      "note": "BetterChatGPT (ztjhz) — self-hosted static LLM chat UI; root page's og:image references bettergpt.chat; the bare Dockerfile exposes container port 3000, but the project's own docker-compose.yml maps that to host port 5173, so no portHint is set and both ports get probed; no login wall (API key entered client-side)"
     }
   ],
   "aiPorts": [
@@ -1329,6 +1420,7 @@
     11434,
     8000,
     8080,
+    6006,
     1234,
     1337,
     4891,
