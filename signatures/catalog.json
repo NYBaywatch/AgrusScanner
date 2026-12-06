@@ -1339,7 +1339,16 @@
       "confidence": "high",
       "specificity": 85,
       "bodyContains": "tensorzero_inferences_total",
-      "note": "TensorZero — self-hosted LLM gateway; GET /metrics (Prometheus) contains the tensorzero_inferences_total counter; auth is opt-in and off by default, default port 3000"
+      "note": "TensorZero — self-hosted LLM gateway; GET /metrics (Prometheus) contains the tensorzero_inferences_total counter once a request has been served; see the /status fallback below for a freshly started/idle gateway, auth is opt-in and off by default, default port 3000"
+    },
+    {
+      "path": "/status",
+      "serviceName": "TensorZero",
+      "category": "LLM",
+      "confidence": "high",
+      "specificity": 84,
+      "bodyContains": "config_hash",
+      "note": "TensorZero — GET /status is on the gateway's unauthenticated-routes allowlist and always returns {status,version,config_hash} from startup, catching an idle/freshly restarted gateway that hasn't served an inference yet (unlike the /metrics counter above)"
     },
     {
       "path": "/api/v2/public-config",
@@ -1397,24 +1406,13 @@
       "note": "Arize Phoenix — self-hosted LLM/agent observability & evals platform; root page's meta/og title is \"Arize Phoenix\", no auth, default port 6006"
     },
     {
-      "path": "/version",
-      "serviceName": "GPUStack",
-      "category": "ML Platform",
-      "confidence": "medium",
-      "specificity": 75,
-      "bodyContains": "git_commit",
-      "portHint": 30080,
-      "note": "GPUStack — self-hosted GPU cluster manager for LLM serving (vLLM/SGLang/TensorRT-LLM/llama-box backends); GET /version is on its deliberately public probes router and returns version+git_commit on API port 30080 (not the 80 gateway port); medium confidence since git_commit alone is a fairly generic field name, offset by the distinctive port"
-    },
-    {
       "path": "/",
       "serviceName": "BetterChatGPT",
       "category": "AI Platform",
       "confidence": "medium",
       "specificity": 70,
       "bodyContains": "bettergpt.chat",
-      "portHint": 3000,
-      "note": "BetterChatGPT (ztjhz) — self-hosted static LLM chat UI; root page's og:image references bettergpt.chat, stock Dockerfile serves on port 3000, no login wall (API key entered client-side)"
+      "note": "BetterChatGPT (ztjhz) — self-hosted static LLM chat UI; root page's og:image references bettergpt.chat; the bare Dockerfile exposes container port 3000, but the project's own docker-compose.yml maps that to host port 5173, so no portHint is set and both ports get probed; no login wall (API key entered client-side)"
     }
   ],
   "aiPorts": [
@@ -1423,7 +1421,6 @@
     8000,
     8080,
     6006,
-    30080,
     1234,
     1337,
     4891,

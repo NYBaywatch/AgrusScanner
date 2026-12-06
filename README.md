@@ -42,9 +42,9 @@ Requires Windows 10/11. The installer and the installed binaries are Authenticod
 - **new-api** detection (LLM) — self-hosted OpenAI-compatible API gateway (QuantumNous, formerly Calcium-Ion); identified via its unauthenticated `/api/status` endpoint's distinctive `mj_notify_enabled` field, default port 3000
 - **HuggingFace Chat UI** detection (AI Platform) — the open-source `huggingface/chat-ui` self-hosted chat interface; identified via the `PUBLIC_APP_ASSETS` field on its unauthenticated `/api/v2/public-config` endpoint, default port 3000
 - **Arize Phoenix** detection (LLM) — self-hosted LLM/agent observability and evals platform; identified via its root page's "Arize Phoenix" branding on its default port 6006
-- **GPUStack** detection (ML Platform) — self-hosted GPU cluster manager that orchestrates vLLM/SGLang/TensorRT-LLM/llama-box backends for LLM serving; identified via `git_commit` on its `/version` endpoint, API port 30080
 - **MaxKB** detection (RAG Platform) — 1Panel-dev's self-hosted RAG/knowledge-base platform; identified via a `window.MaxKB` config marker on its root page, default port 8080
-- **BetterChatGPT** detection (AI Platform) — self-hosted static LLM chat UI, no login wall; identified via the `bettergpt.chat` reference on its root page, default port 3000
+- **TensorZero** gains a second signature — GET `/status` returns `config_hash` from startup, catching a freshly started/idle gateway that the `/metrics` counter above misses until it serves its first request
+- **BetterChatGPT** detection (AI Platform) — self-hosted static LLM chat UI, no login wall; identified via the `bettergpt.chat` reference on its root page (the project's own docker-compose maps host port 5173 to container port 3000, so both are probed)
 - Probe catalog grows to **145 definitions**; signatures ship automatically through the rolling feed — no app update needed
 - Dependency check: `ModelContextProtocol`/`ModelContextProtocol.AspNetCore` 2.4.0 → 2.4.1, `xunit.runner.visualstudio` 4.0.1 → 4.0.2 (test-only); no vulnerable packages found
 
@@ -75,7 +75,7 @@ Requires Windows 10/11. The installer and the installed binaries are Authenticod
 | **Image Gen** | Stable Diffusion (A1111), ComfyUI, InvokeAI, SD WebUI Forge, Fooocus-API, Easy Diffusion |
 | **Video Gen** | SwarmUI, HunyuanVideo |
 | **Voice / STT / TTS** | Speaches, whisper.cpp, OpenedAI-Speech, F5-TTS, GPT-SoVITS, XTTS-API-Server, Coqui XTTS Streaming, Kokoro-FastAPI, Chatterbox-TTS-Server, VoiceStudio, Dia-TTS-Server |
-| **ML Platform** | NVIDIA Triton, TorchServe, TensorFlow Serving, MLflow, Ray Serve, BentoML, KServe, MindsDB, ClearML, Baseten Truss, GPUStack |
+| **ML Platform** | NVIDIA Triton, TorchServe, TensorFlow Serving, MLflow, Ray Serve, BentoML, KServe, MindsDB, ClearML, Baseten Truss |
 | **AI Platform** | Open WebUI, AnythingLLM, LibreChat, Flowise, Dify, SillyTavern, n8n, PrivateGPT, Gradio apps, NextChat, LobeChat, AstrBot, h2oGPT, Chainlit, HuggingFace Chat UI, BetterChatGPT |
 | **Agent Platform** | AutoGen Studio, Letta, OpenHands, CrewAI Studio, Langflow, OpenClaw, Agent Zero, Rasa |
 | **RAG Platform** | Onyx, R2R, kotaemon, RAGFlow, Quivr, Verba, Khoj, Hayhooks (Haystack), FastGPT, MaxKB |
