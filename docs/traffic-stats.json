@@ -7484,6 +7484,31 @@
           "uniques": 1
         }
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "sources": [
+        {
+          "referrer": "github.com",
+          "count": 6,
+          "uniques": 4
+        },
+        {
+          "referrer": "reddit.com",
+          "count": 3,
+          "uniques": 3
+        },
+        {
+          "referrer": "Google",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "referrer": "search.brave.com",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
     }
   ],
   "paths": [
@@ -15035,6 +15060,59 @@
     },
     {
       "date": "2026-12-09",
+      "pages": [
+        {
+          "path": "/NYBaywatch/AgrusScanner",
+          "title": "Overview",
+          "count": 38,
+          "uniques": 24
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/releases/tag/v1.0.11",
+          "title": "/releases/tag/v1.0.11",
+          "count": 4,
+          "uniques": 4
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/docs/USER_GUIDE.md",
+          "title": "/blob/master/docs/USER_GUIDE.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/docs/competitive-coverage.md",
+          "title": "/blob/master/docs/competitive-coverage.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/pulls",
+          "title": "/pulls",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/releases",
+          "title": "/releases",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/tree/master/docs",
+          "title": "/tree/master/docs",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/tos-cn-i-ik7evvg4ik/rc/supertask/e38c1b912d884e20a8c4ac0e24daac94~tplv-a9rns2rl98-image.image",
+          "title": "supertask/e38c1b912d884e20a8c4ac0e24daac94~tplv-a9rns2rl98-image.image",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
       "pages": [
         {
           "path": "/NYBaywatch/AgrusScanner",
