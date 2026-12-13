@@ -1229,6 +1229,16 @@
     },
     {
       "path": "/",
+      "serviceName": "Bifrost",
+      "category": "LLM",
+      "confidence": "high",
+      "specificity": 80,
+      "bodyContains": "<title>Bifrost</title>",
+      "portHint": 8080,
+      "note": "Bifrost — self-hosted open-source LLM gateway (Maxim AI), no built-in auth by default; built-in web UI root page title on its documented default port 8080"
+    },
+    {
+      "path": "/",
       "serviceName": "AstrBot",
       "category": "AI Platform",
       "confidence": "high",
