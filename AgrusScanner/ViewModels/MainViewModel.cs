@@ -83,6 +83,17 @@ public class MainViewModel : INotifyPropertyChanged
         var info = await SignatureUpdater.CheckAsync();
         if (info is null) return;
 
+        // The feed needs a newer app: say so through the app-update link instead of skipping silently.
+        if (info.RequiresAppVersion is not null)
+        {
+            System.Windows.Application.Current?.Dispatcher.BeginInvoke(() =>
+            {
+                _updateUrl ??= "https://github.com/NYBaywatch/AgrusScanner/releases/latest";
+                UpdateText = $"New signatures need v{info.RequiresAppVersion} — click to update";
+            });
+            return;
+        }
+
         if (_settings.SignatureUpdates == SignatureUpdateMode.Auto)
         {
             var (ok, error) = await SignatureUpdater.DownloadAndInstallAsync(info);

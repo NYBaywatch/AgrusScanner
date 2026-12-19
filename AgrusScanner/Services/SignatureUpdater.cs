@@ -8,8 +8,11 @@ using AgrusScanner.Models;
 
 namespace AgrusScanner.Services;
 
-/// <summary>What the feed currently offers, when it is newer than what is loaded.</summary>
-public record SignatureUpdateInfo(string SigVersion, string Url, string Sha256);
+/// <summary>
+/// What the feed currently offers, when it is newer than what is loaded. <paramref name="RequiresAppVersion"/> is set
+/// when this app is too old to load it; such a package must not be downloaded, only reported to the user.
+/// </summary>
+public record SignatureUpdateInfo(string SigVersion, string Url, string Sha256, string? RequiresAppVersion = null);
 
 /// <summary>
 /// Checks the signature feed and installs new packages. The feed is published by .github/workflows/signatures.yml
@@ -46,10 +49,11 @@ public static class SignatureUpdater
             if (active != "embedded" && SignaturePackage.CompareSigVersions(manifest.SigVersion, active) <= 0)
                 return null;
 
-            // Skip feeds that need a newer app; the store would reject them anyway.
+            // A feed that needs a newer app is reported, not downloaded; the store would reject it anyway.
             var appVersion = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0, 0);
-            if (!string.IsNullOrWhiteSpace(manifest.MinAppVersion) && SignaturePackage.ParseVersion(manifest.MinAppVersion) > appVersion)
-                return null;
+            var required = RequiredAppVersion(manifest.MinAppVersion, appVersion);
+            if (required is not null)
+                return new SignatureUpdateInfo(manifest.SigVersion, "", "", required);
 
             // The manifest may only point inside the feed release; anything else is ignored.
             var url = string.IsNullOrWhiteSpace(manifest.Url) ? FeedBase + "latest.agsig" : manifest.Url;
@@ -63,9 +67,18 @@ public static class SignatureUpdater
         }
     }
 
+    /// <summary>The app version the feed needs ("1.0.13") when it is newer than this app, else null.</summary>
+    internal static string? RequiredAppVersion(string? minAppVersion, Version appVersion)
+    {
+        if (string.IsNullOrWhiteSpace(minAppVersion)) return null;
+        var min = SignaturePackage.ParseVersion(minAppVersion);
+        return min > appVersion ? min.ToString() : null;
+    }
+
     /// <summary>Downloads, verifies, and activates the package. Returns false with a reason on any failure.</summary>
     public static async Task<(bool ok, string error)> DownloadAndInstallAsync(SignatureUpdateInfo info, CancellationToken ct = default)
     {
+        if (info.RequiresAppVersion is not null) return (false, $"needs app v{info.RequiresAppVersion}");
         try
         {
             using var response = await Http.GetAsync(info.Url, HttpCompletionOption.ResponseHeadersRead, ct);
