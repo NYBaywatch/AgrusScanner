@@ -1433,6 +1433,26 @@
       "specificity": 70,
       "bodyContains": "bettergpt.chat",
       "note": "BetterChatGPT (ztjhz) — self-hosted static LLM chat UI; root page's og:image references bettergpt.chat; the bare Dockerfile exposes container port 3000, but the project's own docker-compose.yml maps that to host port 5173, so no portHint is set and both ports get probed; no login wall (API key entered client-side)"
+    },
+    {
+      "path": "/healthcheck",
+      "serviceName": "Unstructured API",
+      "category": "RAG Platform",
+      "confidence": "high",
+      "specificity": 88,
+      "bodyContains": "HEALTHCHECK STATUS: EVERYTHING OK",
+      "portHint": 8000,
+      "note": "Unstructured API (Unstructured-IO/unstructured-api) — self-hosted document partitioning/extraction server widely used as a RAG ingestion step; unauthenticated GET /healthcheck (no auth dependency, include_in_schema=False) returns a fixed status string, default Docker port 8000"
+    },
+    {
+      "path": "/",
+      "serviceName": "Vane (Perplexica)",
+      "category": "AI Platform",
+      "confidence": "medium",
+      "specificity": 70,
+      "bodyContains": "Vane - Direct your curiosity",
+      "portHint": 3000,
+      "note": "Perplexica renamed to Vane (ItzCrazyKns) — self-hosted AI-powered answering/search engine; root page title tag is distinctive; package name is now \"vane\"; default docker-compose maps host port 3000"
     }
   ],
   "aiPorts": [
