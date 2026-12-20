@@ -33,6 +33,13 @@ Requires Windows 10/11. The installer and the installed binaries are Authenticod
 
 ## What's New
 
+### Signatures — December 20, 2026
+
+- **Unstructured API** detection (RAG Platform) — self-hosted document partitioning/extraction server (Unstructured-IO/unstructured-api) widely used as a RAG ingestion step; identified via its unauthenticated `GET /healthcheck` fixed status string, default Docker port 8000
+- **Vane** detection (AI Platform) — Perplexica, the self-hosted AI answering/search engine, renamed itself to Vane; identified via its root page's title tag, default port 3000
+- Dependency check: `ModelContextProtocol`/`ModelContextProtocol.AspNetCore` 2.4.1 → 2.5.0 (minor bump); no vulnerable packages found
+- Probe catalog grows to **149 definitions**; signatures ship automatically through the rolling feed — no app update needed
+
 ### Signatures — December 19, 2026
 
 - **Langfuse** detection (LLM) — self-hosted open-source LLM observability/tracing platform; identified via its documented public health check (`GET /api/public/health`) on its standard docker-compose web port 3000
@@ -48,17 +55,11 @@ Requires Windows 10/11. The installer and the installed binaries are Authenticod
 - **BetterChatGPT** detection (AI Platform) — self-hosted static LLM chat UI, no login wall; identified via the `bettergpt.chat` reference on its root page (the project's own docker-compose maps host port 5173 to container port 3000, so both are probed)
 - Probe catalog grows to **147 definitions**; signatures ship automatically through the rolling feed — no app update needed
 
-### Signatures — December 13, 2026
-
-- **Bifrost** detection (LLM) — self-hosted open-source LLM gateway from Maxim AI, no built-in auth by default; identified via its built-in web UI's root page title on its documented default port 8080
-- Dependency check: `ModelContextProtocol`/`ModelContextProtocol.AspNetCore` 2.4.0 → 2.4.1, `Microsoft.NET.Test.Sdk` 18.12.0 → 18.13.0, `xunit.runner.visualstudio` 4.0.1 → 4.0.2 (all patch bumps); no vulnerable packages found
-- Probe catalog grows to **136 definitions**; signatures ship automatically through the rolling feed — no app update needed
-
 ## Features
 
 - **Ping Sweep** - Fast ICMP discovery across subnets (256 concurrent)
 - **Port Scanning** - TCP connect scan with preset profiles (Quick, Common, Extended, AI, Deep AI)
-- **AI Service Detection** - 147 probe definitions identifying 100+ AI/ML services and MCP servers
+- **AI Service Detection** - 149 probe definitions identifying 100+ AI/ML services and MCP servers
 - **Self-updating Signatures** - detection definitions arrive automatically through a signed feed; no reinstall for new services
 - **Docker Container Enumeration** - Detects AI containers via exposed Docker API
 - **GPU Infrastructure** - Finds NVIDIA DCGM exporters and inference metrics
@@ -76,9 +77,9 @@ Requires Windows 10/11. The installer and the installed binaries are Authenticod
 | **Video Gen** | SwarmUI, HunyuanVideo |
 | **Voice / STT / TTS** | Speaches, whisper.cpp, OpenedAI-Speech, F5-TTS, GPT-SoVITS, XTTS-API-Server, Coqui XTTS Streaming, Kokoro-FastAPI, Chatterbox-TTS-Server, VoiceStudio, Dia-TTS-Server |
 | **ML Platform** | NVIDIA Triton, TorchServe, TensorFlow Serving, MLflow, Ray Serve, BentoML, KServe, MindsDB, ClearML, Baseten Truss |
-| **AI Platform** | Open WebUI, AnythingLLM, LibreChat, Flowise, Dify, SillyTavern, n8n, PrivateGPT, Gradio apps, NextChat, LobeChat, AstrBot, h2oGPT, Chainlit, HuggingFace Chat UI, BetterChatGPT |
+| **AI Platform** | Open WebUI, AnythingLLM, LibreChat, Flowise, Dify, SillyTavern, n8n, PrivateGPT, Gradio apps, NextChat, LobeChat, AstrBot, h2oGPT, Chainlit, HuggingFace Chat UI, BetterChatGPT, Vane (Perplexica) |
 | **Agent Platform** | AutoGen Studio, Letta, OpenHands, CrewAI Studio, Langflow, OpenClaw, Agent Zero, Rasa |
-| **RAG Platform** | Onyx, R2R, kotaemon, RAGFlow, Quivr, Verba, Khoj, Hayhooks (Haystack), FastGPT, MaxKB |
+| **RAG Platform** | Onyx, R2R, kotaemon, RAGFlow, Quivr, Verba, Khoj, Hayhooks (Haystack), FastGPT, MaxKB, Unstructured API |
 | **Embeddings** | HF Text Embeddings Inference (TEI), Infinity |
 | **Vector DB** | Qdrant, ChromaDB, Weaviate, Milvus, Typesense, Attu |
 | **MCP Server** | Any MCP server over Streamable HTTP (`initialize` / `server/discover`) or legacy HTTP+SSE, plus Home Assistant MCP; reports name, version, and tools/resources/prompts |
