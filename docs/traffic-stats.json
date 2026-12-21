@@ -1139,6 +1139,11 @@
       "timestamp": "2026-12-19T00:00:00Z",
       "count": 86,
       "uniques": 37
+    },
+    {
+      "timestamp": "2026-12-20T00:00:00Z",
+      "count": 63,
+      "uniques": 29
     }
   ],
   "views": [
@@ -2281,6 +2286,11 @@
       "timestamp": "2026-12-19T00:00:00Z",
       "count": 5,
       "uniques": 4
+    },
+    {
+      "timestamp": "2026-12-20T00:00:00Z",
+      "count": 3,
+      "uniques": 3
     }
   ],
   "referrers": [
@@ -7867,6 +7877,46 @@
           "referrer": "Google",
           "count": 4,
           "uniques": 4
+        },
+        {
+          "referrer": "l.facebook.com",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "referrer": "apps.microsoft.com",
+          "count": 2,
+          "uniques": 1
+        },
+        {
+          "referrer": "chatgpt.com",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "referrer": "perplexity.ai",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "referrer": "reddit.com",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "sources": [
+        {
+          "referrer": "github.com",
+          "count": 16,
+          "uniques": 11
+        },
+        {
+          "referrer": "Google",
+          "count": 6,
+          "uniques": 6
         },
         {
           "referrer": "l.facebook.com",
@@ -16009,6 +16059,71 @@
         {
           "path": "/NYBaywatch/AgrusScanner/blob/master/docs/USER_GUIDE.md",
           "title": "/blob/master/docs/USER_GUIDE.md",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/tree/master/docs",
+          "title": "/tree/master/docs",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/README.md",
+          "title": "/blob/master/README.md",
+          "count": 2,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/tags",
+          "title": "/tags",
+          "count": 2,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blame/master/README.md",
+          "title": "/blame/master/README.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/docs/DEVELOPER.md",
+          "title": "/blob/master/docs/DEVELOPER.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/docs/screenshot.png",
+          "title": "/blob/master/docs/screenshot.png",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/branches",
+          "title": "/branches",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "pages": [
+        {
+          "path": "/NYBaywatch/AgrusScanner",
+          "title": "Overview",
+          "count": 50,
+          "uniques": 38
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/docs/USER_GUIDE.md",
+          "title": "/blob/master/docs/USER_GUIDE.md",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/releases/tag/v1.0.11",
+          "title": "/releases/tag/v1.0.11",
           "count": 2,
           "uniques": 2
         },
