@@ -27,6 +27,16 @@ public static class SignatureStore
     // Payload obfuscation key. Not a secret (it ships in the binary); the signature is the trust boundary.
     private static readonly byte[] AesKey = Convert.FromBase64String("/H5xTLCWR6TV2nzOhxeAMyrgvAuo5v6KeFo93gqPJhA=");
 
+    /// <summary>
+    /// Oldest app release that can load today's catalog schema. CI reads this (by name, via regex —
+    /// see .github/workflows/signatures.yml) to set the published feed's min_app_version, independently
+    /// of whatever version number the app itself ships this week. Bump it only when a catalog change
+    /// actually needs a newer app to load correctly (e.g. a new required ProbeDefinition field, or a
+    /// schemaVersion increment) — not on every weekly signature-only release, or installs on this
+    /// version or newer stop receiving feed updates until they upgrade for no real reason.
+    /// </summary>
+    public const string MinCompatibleAppVersion = "1.0.0";
+
     private const string EmbeddedResourceName = "AgrusScanner.signatures.catalog.json";
     public const long MaxPackageBytes = 4 * 1024 * 1024;
 

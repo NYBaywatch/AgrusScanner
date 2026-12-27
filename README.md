@@ -33,6 +33,12 @@ Requires Windows 10/11. The installer and the installed binaries are Authenticod
 
 ## What's New
 
+### Signatures — December 27, 2026
+
+- **Docling Serve** detection (RAG Platform) — self-hosted REST API for IBM's Docling document-conversion library, widely used as a RAG ingestion/extraction step alongside Unstructured API; identified via its unauthenticated-by-default `GET /version` endpoint's `docling-jobkit` package field, default port 5001
+- Dependency check: no outdated or vulnerable packages found this week
+- Probe catalog grows to **150 definitions**; signatures ship automatically through the rolling feed — no app update needed
+
 ### Signatures — December 20, 2026
 
 - **Unstructured API** detection (RAG Platform) — self-hosted document partitioning/extraction server (Unstructured-IO/unstructured-api) widely used as a RAG ingestion step; identified via its unauthenticated `GET /healthcheck` fixed status string, default Docker port 8000
@@ -40,26 +46,11 @@ Requires Windows 10/11. The installer and the installed binaries are Authenticod
 - Dependency check: `ModelContextProtocol`/`ModelContextProtocol.AspNetCore` 2.4.1 → 2.5.0 (minor bump); no vulnerable packages found
 - Probe catalog grows to **149 definitions**; signatures ship automatically through the rolling feed — no app update needed
 
-### Signatures — December 19, 2026
-
-- **Langfuse** detection (LLM) — self-hosted open-source LLM observability/tracing platform; identified via its documented public health check (`GET /api/public/health`) on its standard docker-compose web port 3000
-- **Baseten Truss** detection (ML Platform) — self-hosted ML inference server built on the Truss packaging format; identified via its `/openapi.json` schema title "Baseten Inference Server" on its default port 8080
-- **TensorZero** detection (LLM) — self-hosted LLM gateway, unauthenticated by default; identified via the `tensorzero_inferences_total` counter on its Prometheus `/metrics` endpoint, default port 3000
-- **Bifrost** gains a second signature — its `/health` route is explicitly exempt from auth on the stock image; identified via the `db_pings` field, default port 8080, alongside the existing root page title match
-- **LightLLM** detection (LLM) — self-hosted high-throughput LLM inference server; identified via startup-args field `max_total_token_num` on its unauthenticated `/get_server_info` endpoint, default port 8000
-- **new-api** detection (LLM) — self-hosted OpenAI-compatible API gateway (QuantumNous, formerly Calcium-Ion); identified via its unauthenticated `/api/status` endpoint's distinctive `mj_notify_enabled` field, default port 3000
-- **HuggingFace Chat UI** detection (AI Platform) — the open-source `huggingface/chat-ui` self-hosted chat interface; identified via the `PUBLIC_APP_ASSETS` field on its unauthenticated `/api/v2/public-config` endpoint, default port 3000
-- **Arize Phoenix** detection (LLM) — self-hosted LLM/agent observability and evals platform; identified via its root page's "Arize Phoenix" branding on its default port 6006
-- **MaxKB** detection (RAG Platform) — 1Panel-dev's self-hosted RAG/knowledge-base platform; identified via a `window.MaxKB` config marker on its root page, default port 8080
-- **TensorZero** gains a second signature — GET `/status` returns `config_hash` from startup, catching a freshly started/idle gateway that the `/metrics` counter above misses until it serves its first request
-- **BetterChatGPT** detection (AI Platform) — self-hosted static LLM chat UI, no login wall; identified via the `bettergpt.chat` reference on its root page (the project's own docker-compose maps host port 5173 to container port 3000, so both are probed)
-- Probe catalog grows to **147 definitions**; signatures ship automatically through the rolling feed — no app update needed
-
 ## Features
 
 - **Ping Sweep** - Fast ICMP discovery across subnets (256 concurrent)
 - **Port Scanning** - TCP connect scan with preset profiles (Quick, Common, Extended, AI, Deep AI)
-- **AI Service Detection** - 149 probe definitions identifying 100+ AI/ML services and MCP servers
+- **AI Service Detection** - 150 probe definitions identifying 100+ AI/ML services and MCP servers
 - **Self-updating Signatures** - detection definitions arrive automatically through a signed feed; no reinstall for new services
 - **Docker Container Enumeration** - Detects AI containers via exposed Docker API
 - **GPU Infrastructure** - Finds NVIDIA DCGM exporters and inference metrics
@@ -79,7 +70,7 @@ Requires Windows 10/11. The installer and the installed binaries are Authenticod
 | **ML Platform** | NVIDIA Triton, TorchServe, TensorFlow Serving, MLflow, Ray Serve, BentoML, KServe, MindsDB, ClearML, Baseten Truss |
 | **AI Platform** | Open WebUI, AnythingLLM, LibreChat, Flowise, Dify, SillyTavern, n8n, PrivateGPT, Gradio apps, NextChat, LobeChat, AstrBot, h2oGPT, Chainlit, HuggingFace Chat UI, BetterChatGPT, Vane (Perplexica) |
 | **Agent Platform** | AutoGen Studio, Letta, OpenHands, CrewAI Studio, Langflow, OpenClaw, Agent Zero, Rasa |
-| **RAG Platform** | Onyx, R2R, kotaemon, RAGFlow, Quivr, Verba, Khoj, Hayhooks (Haystack), FastGPT, MaxKB, Unstructured API |
+| **RAG Platform** | Onyx, R2R, kotaemon, RAGFlow, Quivr, Verba, Khoj, Hayhooks (Haystack), FastGPT, MaxKB, Unstructured API, Docling Serve |
 | **Embeddings** | HF Text Embeddings Inference (TEI), Infinity |
 | **Vector DB** | Qdrant, ChromaDB, Weaviate, Milvus, Typesense, Attu |
 | **MCP Server** | Any MCP server over Streamable HTTP (`initialize` / `server/discover`) or legacy HTTP+SSE, plus Home Assistant MCP; reports name, version, and tools/resources/prompts |
