@@ -42,7 +42,10 @@ jobs:
         shell: pwsh
         run: |
           $sig = "{0}.{1}" -f (Get-Date -AsUTC -Format "yyyy.MM.dd"), $env:GITHUB_RUN_NUMBER
-          $app = ([xml](Get-Content AgrusScanner/AgrusScanner.csproj)).Project.PropertyGroup.Version
+          # Not the app's own <Version> — that changes with every weekly release, which would stop
+          # delivering feed updates to anyone on last week's app for no real reason. This tracks catalog
+          # schema compatibility instead; see MinCompatibleAppVersion in SignatureStore.cs.
+          $app = (Select-String -Path AgrusScanner/Services/SignatureStore.cs -Pattern 'MinCompatibleAppVersion\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
           $pub = (Select-String -Path AgrusScanner/Services/SignatureStore.cs -Pattern '\["k1"\]\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
           $aes = (Select-String -Path AgrusScanner/Services/SignatureStore.cs -Pattern 'FromBase64String\("([^"]+)"\)').Matches[0].Groups[1].Value
           "sig=$sig"  >> $env:GITHUB_OUTPUT

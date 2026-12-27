@@ -1461,8 +1461,7 @@
       "confidence": "high",
       "specificity": 84,
       "bodyContains": "docling-jobkit",
-      "portHint": 5001,
-      "note": "Docling Serve (docling-project/docling-serve) — self-hosted REST API for IBM's Docling document-conversion library, widely used as a RAG ingestion/extraction step; unauthenticated by default (DOCLING_SERVE_API_KEY unset) GET /version returns the docling-serve/docling-jobkit package version map, default port 5001"
+      "note": "Docling Serve (docling-project/docling-serve) — self-hosted REST API for IBM's Docling document-conversion library, widely used as a RAG ingestion/extraction step; unauthenticated by default (DOCLING_SERVE_API_KEY unset) GET /version returns the docling-serve/docling-jobkit package version map, default port 5001; no portHint since the docling-jobkit field is distinctive enough to check on any scanned port, catching instances remapped off the default"
     }
   ],
   "aiPorts": [
