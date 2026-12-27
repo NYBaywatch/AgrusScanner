@@ -25,7 +25,7 @@ It also runs as an MCP server, so AI agents like Claude Code and OpenClaw can us
 
 Download the latest installer from [Releases](https://github.com/NYBaywatch/AgrusScanner/releases), or directly:
 
-**[AgrusScanner-Setup-1.0.6.msi](https://downloads.jpftech.com/AgrusScanner-Setup-1.0.6.msi)** — self-contained, no .NET runtime needed.
+**[AgrusScanner-Setup.msi](https://github.com/NYBaywatch/AgrusScanner/releases/latest/download/AgrusScanner-Setup.msi)** — self-contained, no .NET runtime needed.
 
 Also available on the [Microsoft Store](https://apps.microsoft.com/detail/XPFCPDLRHCS574). Or visit the [Tools page](https://jpftech.com/tools/) for the download link, checksum, and winget install command.
 
@@ -237,7 +237,7 @@ The skill at `.claude/skills/agrus-scanner/SKILL.md` follows the open [AgentSkil
 Agrus Scanner makes two kinds of outbound requests, both optional and both visible in Settings → Updates:
 
 - **App update check** on startup to `api.jpftech.com`, sending only the app version and OS version. No personal data, machine IDs, or IP addresses are stored. Toggle: *Check for app updates on startup*.
-- **Signature feed check** to `downloads.jpftech.com` on startup and daily, fetching a small manifest and, when newer, the signed package. No identifying data is sent; the server only counts how many checks happen per day, which is what the "Active installs" badge shows. Toggle: *Detection signatures* → Off.
+- **Signature feed check** to `downloads.jpftech.com` on startup and daily, fetching a small manifest and, when newer, the signed package. No identifying data is sent; the server only counts feed checks per day and signature package downloads; the "Signature downloads" badge shows the latter. Toggle: *Detection signatures* → Off.
 
 Scan traffic itself only goes to the IP range you enter. Settings are stored in `%LOCALAPPDATA%\AgrusScanner\settings.json`; an installed signature package lives alongside it as `signatures.agsig`.
 
