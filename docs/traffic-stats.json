@@ -1189,6 +1189,11 @@
       "timestamp": "2026-12-29T00:00:00Z",
       "count": 21,
       "uniques": 15
+    },
+    {
+      "timestamp": "2026-12-30T00:00:00Z",
+      "count": 36,
+      "uniques": 25
     }
   ],
   "views": [
@@ -2381,6 +2386,11 @@
       "timestamp": "2026-12-29T00:00:00Z",
       "count": 14,
       "uniques": 9
+    },
+    {
+      "timestamp": "2026-12-30T00:00:00Z",
+      "count": 4,
+      "uniques": 4
     }
   ],
   "referrers": [
@@ -8410,6 +8420,56 @@
         },
         {
           "referrer": "Bing",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "referrer": "search.brave.com",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "sources": [
+        {
+          "referrer": "github.com",
+          "count": 23,
+          "uniques": 13
+        },
+        {
+          "referrer": "Google",
+          "count": 12,
+          "uniques": 11
+        },
+        {
+          "referrer": "l.facebook.com",
+          "count": 3,
+          "uniques": 2
+        },
+        {
+          "referrer": "chatgpt.com",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "referrer": "reddit.com",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "referrer": "jpftech.com",
+          "count": 2,
+          "uniques": 1
+        },
+        {
+          "referrer": "Bing",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "referrer": "apps.microsoft.com",
           "count": 1,
           "uniques": 1
         },
@@ -17204,6 +17264,71 @@
           "title": "/blob/master/README.md",
           "count": 2,
           "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blame/master/README.md",
+          "title": "/blame/master/README.md",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/HEAD/signatures/catalog.json",
+          "title": "/blob/HEAD/signatures/catalog.json",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/AgrusScanner/Themes/DarkTheme.xaml",
+          "title": "/blob/master/AgrusScanner/Themes/DarkTheme.xaml",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/LICENSE",
+          "title": "/blob/master/LICENSE",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "pages": [
+        {
+          "path": "/NYBaywatch/AgrusScanner",
+          "title": "Overview",
+          "count": 64,
+          "uniques": 44
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/docs/USER_GUIDE.md",
+          "title": "/blob/master/docs/USER_GUIDE.md",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/blob/master/docs/competitive-coverage.md",
+          "title": "/blob/master/docs/competitive-coverage.md",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/releases",
+          "title": "/releases",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/releases/tag/v1.0.15",
+          "title": "/releases/tag/v1.0.15",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/NYBaywatch/AgrusScanner/tree/master/docs",
+          "title": "/tree/master/docs",
+          "count": 2,
+          "uniques": 2
         },
         {
           "path": "/NYBaywatch/AgrusScanner/blame/master/README.md",
