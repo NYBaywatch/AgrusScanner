@@ -5,7 +5,7 @@ name: Auto Tag Release
 # on master and the csproj version has no matching tag, this tags the
 # commit using the GitHub App token so release.yml still fires — tags
 # created with the default GITHUB_TOKEN would not trigger it.
-on:
+on: # zizmor: ignore[dangerous-triggers] the job only runs for pushes to this repo's master
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -16,11 +16,17 @@ permissions:
 
 jobs:
   tag:
-    if: github.event.workflow_run.conclusion == 'success'
+    # The branches filter above matches by name only, so check the event and repository too.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'master' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Read version and check for existing tag
@@ -38,16 +44,19 @@ jobs:
       - name: Generate GitHub App token
         if: steps.ver.outputs.exists == 'false'
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.TRAFFIC_APP_ID }}
           private-key: ${{ secrets.TRAFFIC_APP_PRIVATE_KEY }}
+          permission-contents: write
 
       - name: Create tag v${{ steps.ver.outputs.version }}
         if: steps.ver.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          VERSION: ${{ steps.ver.outputs.version }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          gh api "repos/${{ github.repository }}/git/refs" \
-            -f ref="refs/tags/v${{ steps.ver.outputs.version }}" \
-            -f sha="${{ github.event.workflow_run.head_sha }}"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref="refs/tags/v$VERSION" \
+            -f sha="$HEAD_SHA"
