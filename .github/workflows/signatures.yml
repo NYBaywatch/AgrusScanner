@@ -25,9 +25,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: "10.0.x"
 
@@ -60,29 +62,35 @@ jobs:
         env:
           AGSIG_SIGNING_KEY: ${{ secrets.AGSIG_SIGNING_KEY }}
           AGSIG_AES_KEY: ${{ secrets.AGSIG_AES_KEY }}
+          SIG_VERSION: ${{ steps.ver.outputs.sig }}
+          MIN_APP: ${{ steps.ver.outputs.app }}
+          APP_PUB_KEY: ${{ steps.ver.outputs.pub }}
+          APP_AES_KEY: ${{ steps.ver.outputs.aes }}
         run: |
           $tool = "AgrusScanner.SigTool/bin/Release/net10.0/AgrusScanner.SigTool.exe"
-          & $tool pack signatures/catalog.json --version "${{ steps.ver.outputs.sig }}" --min-app "${{ steps.ver.outputs.app }}" --key env:AGSIG_SIGNING_KEY --aes env:AGSIG_AES_KEY --out latest.agsig
+          & $tool pack signatures/catalog.json --version "$env:SIG_VERSION" --min-app "$env:MIN_APP" --key env:AGSIG_SIGNING_KEY --aes env:AGSIG_AES_KEY --out latest.agsig
           if ($LASTEXITCODE -ne 0) { exit 1 }
           # Verify with the public key AND AES key compiled into the app (not the secrets): catches any
           # secret/embedded-key mismatch before anything is published.
-          $env:APP_AES_KEY = "${{ steps.ver.outputs.aes }}"
-          & $tool verify latest.agsig --pub "${{ steps.ver.outputs.pub }}" --aes env:APP_AES_KEY
+          & $tool verify latest.agsig --pub "$env:APP_PUB_KEY" --aes env:APP_AES_KEY
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Write manifest
         shell: pwsh
+        env:
+          SIG_VERSION: ${{ steps.ver.outputs.sig }}
+          MIN_APP: ${{ steps.ver.outputs.app }}
         run: |
           $sha = (Get-FileHash latest.agsig -Algorithm SHA256).Hash.ToLower()
           $count = (Get-Content signatures/catalog.json -Raw | ConvertFrom-Json).probes.Count
           @{
-            sig_version     = "${{ steps.ver.outputs.sig }}"
-            min_app_version = "${{ steps.ver.outputs.app }}"
+            sig_version     = $env:SIG_VERSION
+            min_app_version = $env:MIN_APP
             sha256          = $sha
             probe_count     = $count
             url             = "https://downloads.jpftech.com/signatures/latest.agsig"
             published       = (Get-Date -AsUTC -Format "o")
-            commit          = "${{ github.sha }}"
+            commit          = $env:GITHUB_SHA
           } | ConvertTo-Json | Set-Content latest.json -Encoding utf8
           Get-Content latest.json
 
@@ -90,11 +98,12 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          SIG_VERSION: ${{ steps.ver.outputs.sig }}
         run: |
-          gh release view signatures --repo ${{ github.repository }} *> $null
+          gh release view signatures --repo $env:GITHUB_REPOSITORY *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create signatures --repo ${{ github.repository }} --prerelease --title "Detection signatures (rolling)" `
+            gh release create signatures --repo $env:GITHUB_REPOSITORY --prerelease --title "Detection signatures (rolling)" `
               --notes "Rolling feed of detection signatures for Agrus Scanner. The app downloads latest.agsig automatically; it is signed and cannot be installed by hand. This release is updated in place and is not an app release."
           }
-          gh release upload signatures latest.agsig latest.json --repo ${{ github.repository }} --clobber
-          gh release edit signatures --repo ${{ github.repository }} --notes "Rolling feed of detection signatures for Agrus Scanner. Current: ${{ steps.ver.outputs.sig }} (built from ${{ github.sha }}). The app downloads latest.agsig automatically; it is signed and cannot be installed by hand. This release is updated in place and is not an app release."
+          gh release upload signatures latest.agsig latest.json --repo $env:GITHUB_REPOSITORY --clobber
+          gh release edit signatures --repo $env:GITHUB_REPOSITORY --notes "Rolling feed of detection signatures for Agrus Scanner. Current: $env:SIG_VERSION (built from $env:GITHUB_SHA). The app downloads latest.agsig automatically; it is signed and cannot be installed by hand. This release is updated in place and is not an app release."
